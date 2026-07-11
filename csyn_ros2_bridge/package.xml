@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>csyn_ros2_bridge</name>
+  <version>0.1.0</version>
+  <description>Generated ROS 2 bridge for Synapse FlatBuffers topics over Zenoh.</description>
+  <maintainer email="maintainers@cognipilot.org">CogniPilot</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>csyn_msgs</depend>
+
+  <export>
+    <build_type>ament_cargo</build_type>
+  </export>
+</package>

@@ -1,0 +1,19 @@
+[package]
+name = "csyn_ros2_bridge"
+version = "0.1.0"
+edition = "2024"
+description = "Generated ROS 2 bridge for Synapse FlatBuffers topics over Zenoh"
+license = "Apache-2.0"
+repository = "https://github.com/CogniPilot/csyn_ros2_bridge"
+rust-version = "1.85"
+
+[dependencies]
+anyhow = "1.0"
+csyn_msgs = "*"
+flatbuffers = "=25.12.19"
+rclrs = "=0.7.0"
+synapse_fbs = "=0.5.0"
+zenoh = "=1.9.0"
+
+[package.metadata.ros]
+install_to_share = ["package.xml"]

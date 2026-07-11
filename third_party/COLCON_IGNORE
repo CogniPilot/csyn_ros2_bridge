@@ -1,0 +1,1 @@
+# Keep vendored schema build tools out of the ROS workspace package graph.

@@ -1,0 +1,3 @@
+[submodule "third_party/synapse_fbs"]
+	path = third_party/synapse_fbs
+	url = https://github.com/CogniPilot/synapse_fbs.git
