@@ -24,17 +24,25 @@ the next build regenerates the complete ROS interface set.
 
 ## Build
 
+Nix provides the supported development and CI environment, including ROS 2
+Jazzy, Rust, the ROS Rust generator, and the required colcon plugins.
+
+The flake uses `nix-ros-overlay` and its ROS-aware environment builder. The
+Rust colcon/ament extensions are pinned in the flake, so no system ROS or
+Python packages are required.
+
 ```sh
 git clone --recurse-submodules \
   https://github.com/CogniPilot/csyn_ros2_bridge.git
 cd csyn_ros2_bridge
-source /opt/ros/jazzy/setup.bash
-rustup update stable
-python3 -m pip install --user --break-system-packages colcon-cargo colcon-ros-cargo
-sudo apt install ros-jazzy-example-interfaces ros-jazzy-rosidl-generator-rs \
-  ros-jazzy-test-msgs
+nix develop
 colcon build
-source install/setup.bash
+```
+
+Run the complete build and test sequence used by GitHub Actions with:
+
+```sh
+nix run .#ci
 ```
 
 For local schema development, point generation at another checkout:
@@ -81,9 +89,7 @@ and publishes `csyn_msgs/msg/VehicleHealth` on `/csyn/vehicle_health`.
 ## Test
 
 ```sh
-python3 -m unittest discover -s csyn_msgs/test -v
-colcon test --packages-select csyn_msgs
-colcon test-result --verbose
+nix run .#ci
 ```
 
 ## License
