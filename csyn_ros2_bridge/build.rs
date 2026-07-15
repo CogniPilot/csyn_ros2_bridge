@@ -3,11 +3,14 @@ use std::{env, path::PathBuf, process::Command};
 fn main() {
     let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
     let repository = manifest_dir.parent().unwrap();
-    let schema_dir = repository.join("third_party/synapse_fbs/fbs");
+    let schema_dir = env::var_os("CSYN_SYNAPSE_FBS_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| repository.join("third_party/synapse_fbs/fbs"));
     let generator = repository.join("csyn_msgs/cmake/generate_idl.py");
     let output_dir = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let conversions = output_dir.join("conversions.rs");
 
+    println!("cargo:rerun-if-env-changed=CSYN_SYNAPSE_FBS_DIR");
     println!("cargo:rerun-if-changed={}", generator.display());
     for entry in std::fs::read_dir(&schema_dir).unwrap() {
         let path = entry.unwrap().path();

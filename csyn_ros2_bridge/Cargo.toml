@@ -12,7 +12,7 @@ anyhow = "1.0"
 csyn_msgs = "*"
 flatbuffers = "=25.12.19"
 rclrs = "=0.7.0"
-synapse_fbs = "=0.5.0"
+synapse_fbs = "=0.8.0"
 zenoh = "=1.9.0"
 
 [package.metadata.ros]

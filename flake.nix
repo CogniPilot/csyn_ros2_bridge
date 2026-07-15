@@ -197,9 +197,17 @@
 
               python -m unittest discover -s csyn_msgs/test -v
               cargo fmt --check --manifest-path csyn_ros2_bridge/Cargo.toml
+              cargo_args=()
+              if [ -n "''${CSYN_SYNAPSE_FBS_RUST_DIR:-}" ]; then
+                cargo_args=(
+                  --cargo-args " --config"
+                  "paths=['$CSYN_SYNAPSE_FBS_RUST_DIR']"
+                )
+              fi
               colcon build \
                 --base-paths csyn_msgs csyn_ros2_bridge \
                 --packages-up-to csyn_ros2_bridge \
+                "''${cargo_args[@]}" \
                 --event-handlers console_direct+
               colcon test \
                 --base-paths csyn_msgs csyn_ros2_bridge \

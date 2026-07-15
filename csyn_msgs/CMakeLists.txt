@@ -5,9 +5,13 @@ find_package(ament_cmake REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 find_package(rosidl_default_generators REQUIRED)
 
-set(CSYN_SYNAPSE_FBS_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/synapse_fbs/fbs"
-    CACHE PATH "Directory containing the pinned synapse_fbs schemas")
+set(CSYN_SYNAPSE_FBS_DEFAULT_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/synapse_fbs/fbs")
+if(DEFINED ENV{CSYN_SYNAPSE_FBS_DIR})
+  set(CSYN_SYNAPSE_FBS_DEFAULT_DIR "$ENV{CSYN_SYNAPSE_FBS_DIR}")
+endif()
+set(CSYN_SYNAPSE_FBS_DIR "${CSYN_SYNAPSE_FBS_DEFAULT_DIR}"
+    CACHE PATH "Directory containing the synapse_fbs schemas")
 
 if(NOT EXISTS "${CSYN_SYNAPSE_FBS_DIR}/all.fbs")
   message(FATAL_ERROR

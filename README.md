@@ -18,9 +18,9 @@ Generated `.idl` files are build artifacts. They are written below
 `build/csyn_msgs/generated/msg`, consumed by `rosidl_generate_interfaces()`,
 and installed by ROS tooling, but are never committed to this repository.
 
-The `synapse_fbs` submodule is pinned to the same `0.5.0` schema used by
-`csyn 0.3.1`. Updating the wire schema is one deliberate submodule change;
-the next build regenerates the complete ROS interface set.
+The `synapse_fbs` submodule is pinned to the current `0.8.0` schema used by
+the Rust runtime dependency. Updating the wire schema is one deliberate
+submodule change; the next build regenerates the complete ROS interface set.
 
 ## Build
 
@@ -45,11 +45,20 @@ Run the complete build and test sequence used by GitHub Actions with:
 nix run .#ci
 ```
 
-For local schema development, point generation at another checkout:
+For local schema development, generate its Rust package, then point both
+schema generation and Cargo at that checkout:
 
 ```sh
-colcon build --cmake-args \
-  -DCSYN_SYNAPSE_FBS_DIR="$HOME/git/synapse_fbs/fbs"
+cd "$HOME/git/synapse_fbs"
+nix develop --command \
+  cargo run --locked --manifest-path xtask/Cargo.toml -- build --release-name local
+
+cd "$HOME/git/csyn_ros2_bridge"
+CSYN_SYNAPSE_FBS_DIR="$HOME/git/synapse_fbs/fbs" nix develop --command \
+  colcon build --base-paths csyn_msgs csyn_ros2_bridge \
+    --packages-up-to csyn_ros2_bridge \
+    --cargo-args " --config" \
+      "paths=['$HOME/git/synapse_fbs/target/xtask/packages/rust']"
 ```
 
 After building, generated interfaces are normal ROS messages:
